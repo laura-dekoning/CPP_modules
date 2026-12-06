@@ -48,3 +48,28 @@ Once a command has been correctly executed, the program waits for another one. I
 stops when the user inputs EXIT.
 
 Give a relevant name to your executable.
+
+
+
+
+std::vector
+één aaneengesloten blok, net als een array. Snel op index (v[5]), snel achteraan toevoegen
+
+std::list
+losse vakjes die naar elkaar wijzen (linked list)	snel ergens in het midden toevoegen of verwijderen
+
+std::deque
+blokken, aan twee kanten uitbreidbaar	snel vooraan én achteraan toevoegen
+Double-Ended QUEue: een rij die aan beide uiteinden open is.
+Het verschil met een vector: een vector is één groot blok geheugen. Vooraan iets toevoegen betekent dat alles één plek moet opschuiven, en dat is traag. Een deque bestaat intern uit meerdere kleinere blokken. Hij kan vooraan gewoon een nieuw blok ervoor zetten, dus vooraan toevoegen is snel.
+
+std::stack
+Een stack is een stapel, zoals een stapel borden:
+De regel is LIFO: Last In, First Out. Wat je het laatst erop legt, haal je er het eerst weer af. Je mag alleen:
+
+functie	wat het doet
+push(x)	x bovenop leggen
+pop()	het bovenste weghalen (geeft niets terug!)
+top()	het bovenste bekijken
+size()	hoeveel er op de stapel liggen
+empty()	is de stapel leeg?
