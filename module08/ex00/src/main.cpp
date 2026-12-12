@@ -25,7 +25,7 @@ static void testEasyFind(T& container, int value)
 
 static void testVector(void)
 {
-	std::cout << "\n===== Vector =====\n" << std::endl;
+	std::cout << "\n\n===== Vector =====" << std::endl;
 	std::vector<int>	vec;
 	for (int i = 0; i < 10; i++)
 		vec.push_back(i * 10);
@@ -37,12 +37,12 @@ static void testVector(void)
 
 	std::vector<int>	empty;
 	printContainer(empty);
-	testEasyFind(empty, 0);
+	testEasyFind(empty, 42);
 }
 
 static void testList(void)
 {
-	std::cout << "\n===== List =====\n" << std::endl;
+	std::cout << "\n\n===== List =====" << std::endl;
 	std::list<int>		lst;
 	lst.push_back(4);
 	lst.push_back(62);
@@ -58,7 +58,7 @@ static void testList(void)
 
 static void testDeque(void)
 {
-	std::cout << "\n===== Deque =====\n" << std::endl;
+	std::cout << "\n\n===== Deque =====" << std::endl;
 	std::deque<int>		deq;
 	deq.push_back(4);
 	deq.push_back(62);
@@ -74,7 +74,7 @@ static void testDeque(void)
 
 static void testDuplicates(void)
 {
-	std::cout << "\n===== Duplicates =====\n" << std::endl;
+	std::cout << "\n\n===== Duplicates =====" << std::endl;
 
 	std::list<int>		lst;
 	lst.push_back(4);
