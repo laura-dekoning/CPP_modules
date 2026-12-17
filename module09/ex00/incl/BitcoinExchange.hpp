@@ -18,10 +18,9 @@ public:
 	void	loadDatabase(const std::string &filename);
 	void	processInput(const std::string &filename) const;
 
+private:
 	bool	isValidDate(const std::string &date) const;
-	bool	parseValue(const std::string &str, float &value) const;
 	float	getRate(const std::string &date) const;
-	void	processLine(const std::string &line) const;
 };
 
 
