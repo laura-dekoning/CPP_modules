@@ -1,7 +1,7 @@
 NAME		:=	btc
 
 CC			:=	c++
-FLAGS		:=	-Wall -Wextra -Werror -std=c++11 -g -fsanitize=address
+FLAGS		:=	-Wall -Wextra -Werror -std=c++11
 
 INCL		:=	incl
 INCLUDES	:=	-I $(INCL)

@@ -1,14 +1,14 @@
-NAME		:=	btc
+NAME		:=	PmergeMe
 
 CC			:=	c++
-FLAGS		:=	-Wall -Wextra -Werror -std=c++11 -g -fsanitize=address
+FLAGS		:=	-Wall -Wextra -Werror -std=c++11
 
 INCL		:=	incl
 INCLUDES	:=	-I $(INCL)
 
 SRC_DIR		:=	src
 SRC_FILES	:=	main.cpp \
-				BitcoinExchange.cpp
+				PmergeMe.cpp
 
 SRC			:=	$(addprefix $(SRC_DIR)/, $(SRC_FILES))
 
