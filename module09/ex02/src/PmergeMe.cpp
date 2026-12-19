@@ -175,7 +175,19 @@ std::vector<size_t>	PmergeMe::_vecInsertionOrder(size_t smallCount) const {
 }
 
 size_t	PmergeMe::_vecBinarySearch(const std::vector<int> &values, const std::vector<size_t> &chain, size_t end, size_t item) {
+	size_t	low = 0;
+	size_t	high = end;
 
+	while (low < high)
+	{
+		size_t	mid = low + (high - low) / 2;
+
+		if (_less(values[item], values[chain[mid]]))
+			high = mid;
+		else
+			low = mid + 1;
+	}
+	return (low);
 }
 
 
