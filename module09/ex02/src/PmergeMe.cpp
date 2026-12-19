@@ -56,7 +56,17 @@ void	PmergeMe::sortVector(std::vector<int> &vec) {
 }
 
 void	PmergeMe::sortDeque(std::deque<int> &deq) {
+	std::deque<size_t>	index(deq.size());
 
+	for (size_t i = 0; i < deq.size(); i++)
+		index[i] = i;
+
+	std::deque<size_t>	sorted = _deqMergeInsert(deq, index);
+	std::deque<int>	result;
+
+	for (size_t i = 0; i < sorted.size(); i++)
+		result.push_back(deq[sorted[i]]);
+	deq = result;
 }
 
 /* ================== Comparisons ================== */
@@ -194,13 +204,111 @@ size_t	PmergeMe::_vecBinarySearch(const std::vector<int> &values, const std::vec
 /* ===================== Deque ===================== */
 
 std::deque<size_t>	PmergeMe::_deqMergeInsert(const std::deque<int> &values, const std::deque<size_t> &index) {
+	size_t	n = index.size();
 
+	if (n == 0)
+		return (std::deque<size_t>());
+	if (n == 1)
+		return (std::deque<size_t>(1, index[0]));
+
+	// 1. making pairs
+	size_t				pairCount = n / 2;
+	std::deque<size_t>	bigs;
+	std::deque<size_t>	partnerOf(values.size());
+
+	for (size_t i = 0; i < pairCount; i++)
+	{
+		size_t	x = index[2 * i];
+		size_t	y = index[2 * i + 1];
+
+		if (_less(values[y], values[x]))
+		{
+			bigs.push_back(x);
+			partnerOf[x] = y;
+		}
+		else
+		{
+			bigs.push_back(y);
+			partnerOf[y] = x;
+		}
+	}
+
+	// 2. sorting bigs recursively
+	std::deque<size_t>	sortedBigs = _deqMergeInsert(values, bigs);
+
+	// 3. finding small partners
+	std::deque<size_t>	smalls;
+
+	for (size_t i = 0; i < pairCount; i++)
+		smalls.push_back(partnerOf[sortedBigs[i]]);
+	if (n % 2 == 1)
+		smalls.push_back(index[n - 1]);
+
+	// 4. main chain
+	std::deque<size_t>	chain;
+
+	chain.push_back(smalls[0]);
+	chain.insert(chain.end(), sortedBigs.begin(), sortedBigs.end());
+
+	// posA[i] = current position of a_(i+1)
+	std::deque<size_t>	posA(pairCount);
+
+	for (size_t i = 0; i < pairCount; i++)
+		posA[i] = i + 1;
+
+	// 5. binary insertion with Jacobsthal
+	std::deque<size_t>	order = _deqInsertionOrder(smalls.size());
+
+	for (size_t i = 0; i < order.size(); i++)
+	{
+		size_t	k = order[i];
+		size_t	end = (k < pairCount) ? posA[k] : chain.size();
+		size_t	pos = _deqBinarySearch(values, chain, end, smalls[k]);
+
+		chain.insert(chain.begin() + pos, smalls[k]);
+		for (size_t j = 0; j < pairCount; j++)
+		{
+			if (posA[j] >= pos)
+				++posA[j];
+		}
+	}
+	return (chain);
 }
 
 std::deque<size_t>	PmergeMe::_deqInsertionOrder(size_t smallCount) const {
+	std::deque<size_t>	insertOrder;
+	size_t				lastDone = 1;
+	size_t				jacobPrev = 1;
+	size_t				jacobCur = 3;
+	size_t				jacobNext;
 
+	while (lastDone < smallCount)
+	{
+		size_t	top = (jacobCur < smallCount) ? jacobCur : smallCount;
+
+		for (size_t b = top; b > lastDone; --b)
+			insertOrder.push_back(b - 1);
+		lastDone = jacobCur;
+
+		jacobNext = jacobCur + 2 * jacobPrev;
+		jacobPrev = jacobCur;
+		jacobCur = jacobNext;
+	}
+	return (insertOrder);
 }
 
 size_t	PmergeMe::_deqBinarySearch(const std::deque<int> &values, const std::deque<size_t> &chain, size_t end, size_t item) {
+	size_t	low = 0;
+	size_t	high = end;
 
+	while (low < high)
+	{
+		size_t	mid = low + (high - low) / 2;
+
+		if (_less(values[item], values[chain[mid]]))
+			high = mid;
+		else
+			low = mid + 1;
+	}
+	return (low);
 }
