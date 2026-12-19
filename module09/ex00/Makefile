@@ -31,6 +31,16 @@ $(OBJ_DIR):
 $(OBJ_DIR)/%.o:$(SRC_DIR)/%.cpp | $(OBJ_DIR)
 	 $(CC) $(FLAGS) $(INCLUDES) -c $< -o $@
 
+test : $(NAME)
+	@ ./$(NAME) test_input.txt > out.txt 2>&1; \
+	if diff out.txt expected.txt > /dev/null; then \
+		echo "$(GREEN)All tests passed!$(RESET)"; \
+	else \
+		echo "$(RED)Not all tests passed:$(RESET)"; \
+		diff out.txt expected.txt; \
+	fi
+	@rm -f out.txt
+
 clean :
 	@ rm -rf $(OBJ)
 	@ echo "${CYAN}Objects removed.${RESET}"

@@ -51,20 +51,21 @@ void	BitcoinExchange::loadDatabase(const std::string &filename) {
 	if (!file.is_open())
 		throw std::runtime_error("Error: could not open database.");
 
-	std::getline(file, line);
+	if (!std::getline(file, line) || line != "date,exchange_rate")
+		throw std::runtime_error("Error: invalid database header.");
 	while (std::getline(file, line))
 	{
 		size_t	comma = line.find(",");
 		if (comma == std::string::npos)
-			throw std::runtime_error("Error: invalid database line +. " + line);
+			throw std::runtime_error("Error: invalid database line => " + line);
 
 		std::string	date = line.substr(0, comma);
 		std::string	rateStr = line.substr(comma + 1);
 		char		*end;
 		double		rate = std::strtod(rateStr.c_str(), &end);
 
-		if (!isValidDate(date) || rateStr.empty() || *end != '\0')
-			throw std::runtime_error("Error: invalid database line +. " + line);
+		if (!isValidDate(date) || rateStr.empty() || *end != '\0' || rate < 0)
+			throw std::runtime_error("Error: invalid database line => " + line);
 
 		_db[date] = static_cast<float>(rate);
 	}
@@ -79,7 +80,8 @@ void	BitcoinExchange::processInput(const std::string &filename) const {
 	if (!file.is_open())
 		throw std::runtime_error("Error: could not open file.");
 
-	std::getline(file, line);
+	if (!std::getline(file, line) || line != "date | value")
+		throw std::runtime_error("Error: invalid database header.");
 	while (std::getline(file, line))
 	{
 		if (line.empty())

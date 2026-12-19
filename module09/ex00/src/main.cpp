@@ -5,7 +5,7 @@
 int	main(int argc, char **argv)
 {
 	if (argc != 2) {
-		std::cerr << "Usage: " << argv[0] << " <filename>" << std::endl;
+		std::cerr << "Error: could not open file." << std::endl;
 		return (1);
 	}
 
@@ -15,7 +15,7 @@ int	main(int argc, char **argv)
 		btc.processInput(argv[1]);
 	}
 	catch (std::exception const &e) {
-		std::cerr << "Error: " << e.what() << std::endl;
+		std::cerr << e.what() << std::endl;
 		return (1);
 	}
 

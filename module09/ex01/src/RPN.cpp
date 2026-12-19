@@ -16,7 +16,7 @@ RPN	&RPN::operator=(const RPN &other) {
 RPN::~RPN() {}
 
 long	RPN::calculate(const std::string &expr) const {
-	std::stack<long, std::list<long>>	stack;
+	std::stack<long, std::list<long> >	stack;
 	std::istringstream					iss(expr);
 	std::string							token;
 
@@ -38,7 +38,7 @@ long	RPN::calculate(const std::string &expr) const {
 		long	b = stack.top(); stack.pop();
 		long	a = stack.top(); stack.pop();
 
-		switch ((c))
+		switch (c)
 		{
 		case '+':
 			stack.push(a + b);
