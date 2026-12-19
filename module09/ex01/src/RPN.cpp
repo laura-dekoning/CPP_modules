@@ -6,9 +6,9 @@
 
 RPN::RPN() {}
 
-RPN::RPN(RPN &other) { (void)other; }
+RPN::RPN(const RPN &other) { (void)other; }
 
-RPN	&RPN::operator=(RPN &other) {
+RPN	&RPN::operator=(const RPN &other) {
 	(void)other;
 	return *this;
 }

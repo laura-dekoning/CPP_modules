@@ -8,8 +8,8 @@ class RPN
 {
 public:
 	RPN();
-	RPN(RPN &other);
-	RPN	&operator=(RPN &other);
+	RPN(const RPN &other);
+	RPN	&operator=(const RPN &other);
 	~RPN();
 
 	long	calculate(const std::string &expr) const;
